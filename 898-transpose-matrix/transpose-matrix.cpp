@@ -5,31 +5,18 @@ public:
         int m=matrix[0].size();
         vector<vector<int>>r (n,vector<int>(m,0));
 
-        if(n==m)
+        
+        vector<vector<int>>result (m,vector<int>(n,0));
+        for(int i=0;i<n;i++)
         {
-            vector<vector<int>>result (n,vector<int>(m,0));
-            for(int i=0;i<n;i++)
+            for(int j=0;j<m;j++)
             {
-                for(int j=0;j<m;j++)
-                {
-                    result[j][i]=matrix[i][j];
-                }
+                result[j][i]=matrix[i][j];
             }
-            return result;
         }
-        else 
-        {
-            vector<vector<int>>result (m,vector<int>(n,0));
-            for(int i=0;i<n;i++)
-            {
-                for(int j=0;j<m;j++)
-                {
-                    result[j][i]=matrix[i][j];
-                }
-            }
-            return result;
-        }
-        // else //n>m
+        return result;
+        
+        // else  //n>m or n<m
         // {
         //     vector<vector<int>>result (m,vector<int>(n,0));
         //     for(int i=0;i<n;i++)
@@ -41,6 +28,7 @@ public:
         //     }
         //     return result;
         // }
-        return r;
+       
+        // return r;
     }
 };
